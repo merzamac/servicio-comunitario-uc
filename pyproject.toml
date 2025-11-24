@@ -1,0 +1,24 @@
+[project]
+name = "servicio-comunitario"
+version = "0.1.0"
+description = "Default template for PDM package"
+authors = [
+    {name = "merzamac", email = "100945727+merzamac@users.noreply.github.com"},
+]
+dependencies = ["ezgmail>=2025.11.11"]
+requires-python = ">=3.13"
+readme = "README.md"
+license = {text = "\"\""}
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+
+[tool.pdm]
+distribution = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.1",
+]
