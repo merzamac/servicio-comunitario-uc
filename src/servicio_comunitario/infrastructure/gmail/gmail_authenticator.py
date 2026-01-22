@@ -1,11 +1,7 @@
 import ezgmail
-import pickle
 from pathlib import Path
-from google.auth.transport.requests import Request
-from google.oauth2.credentials import Credentials
-from servicio_comunitario.patterns.interfaces import IAuthenticator
-from typing import Optional
-from servicio_comunitario.patterns.token_io import TokenIO
+
+from servicio_comunitario.infrastructure.interfaces import IAuthenticator
 
 
 class GmailAuthenticator(IAuthenticator):

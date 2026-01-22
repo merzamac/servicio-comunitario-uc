@@ -1,25 +1,10 @@
-from servicio_comunitario.authentication.gmail_authenticator import GmailAuthenticator
-import time
-from servicio_comunitario.config import credential, token, auth
-from servicio_comunitario.gmail.auth_factory import AuthFactory
-from servicio_comunitario.gmail.gmail_reader import GmailEmailReader
+from servicio_comunitario.app.student_processor import GmailBotFacade
+from servicio_comunitario import paths
 
 
 def main():
-    # 1. Crear autenticador (puedes cambiar la ruta fácilmente)
-    authenticator:GmailAuthenticator = AuthFactory.create(auth)
-
-    # 2. Autenticar
-    if not authenticator.authenticate():
-        print(" Authentication failed. Exiting.")
-        return
-
-    # 3. Crear lector de emails
-    email_reader = GmailEmailReader(authenticator)
-
-    # 4. Bucle principal
-    for email in email_reader.get_unread_emails(max_results=10):
-        print(f"   • {email.sender}: {email.subject}")
+    bot = GmailBotFacade(paths)
+    bot.process_student_attachments(max_emails=10)
 
 
 if __name__ == "__main__":

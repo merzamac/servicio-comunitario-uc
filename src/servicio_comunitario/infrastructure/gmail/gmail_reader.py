@@ -1,9 +1,8 @@
 import ezgmail
-from servicio_comunitario.patterns.interfaces import IEmailReader
-from servicio_comunitario.authentication.gmail_authenticator import (
+from servicio_comunitario.infrastructure.interfaces import IEmailReader
+from servicio_comunitario.infrastructure.gmail.gmail_authenticator import (
     GmailAuthenticator,
 )
-from datetime import datetime
 
 
 class GmailEmailReader(IEmailReader):
@@ -26,11 +25,6 @@ class GmailEmailReader(IEmailReader):
 
         for thread in ezgmail.unread(maxResults=max_results):
             yield thread.messages.pop()
-
-        # threads = ezgmail.unread(maxResults=max_results)
-        # emails = [thread.messages.pop() for thread in threads]
-        # print(f"Retrieved {len(emails)} unread emails")
-        # return emails
 
     def _extract_sender_info(self, sender_string: str) -> dict:
         """Extrae información del remitente"""
