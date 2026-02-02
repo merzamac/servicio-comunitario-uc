@@ -8,7 +8,11 @@ Este proyecto tiene como objetivo automatizar el proceso de solicitudes por corr
 
 ## Requisitos
 
-- Python 3.x
+- Python 3.13
+- EZGmail 2025.11.11
+- polars 1.35.2
+- fastexcel 0.18.0
+- loguru 0.7.3
 - PDM (Python Dependency Manager)
 
 ## Instalación
