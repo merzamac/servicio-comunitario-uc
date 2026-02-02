@@ -15,7 +15,7 @@ Este proyecto tiene como objetivo automatizar el proceso de solicitudes por corr
 
 1. Clona este repositorio en tu máquina local:
    ```bash
-   git clone [https://github.com/tu-usuario/servicio-comunitario-uc.git](https://github.com/tu-usuario/servicio-comunitario-uc.git)
+   git clone https://github.com/merzamac/servicio-comunitario-uc.git
    ```
 
 ## Instala las dependencias:
